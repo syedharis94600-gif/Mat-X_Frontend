@@ -1,0 +1,6 @@
+{
+  "name": "MAT-X",
+  "description": "Scientific Materials Engineering Platform for material characterization, property prediction, evidence management, engineering investigation, and technical reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

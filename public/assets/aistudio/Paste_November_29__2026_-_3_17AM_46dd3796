@@ -1,0 +1,647 @@
+MAT-X — Stitch Frontend Development Master Specification
+PROJECT IDENTITY
+Product name: MAT-X
+Product category: Scientific Materials Engineering Platform
+Primary purpose: Materials engineering analysis, material characterization, property prediction, evidence management, engineering investigation and technical reporting.
+MAT-X is a professional engineering software product. It must look like a carefully designed scientific application built by an experienced product design and frontend engineering team.
+It must NOT resemble:
+•	A generic AI SaaS dashboard.
+•	A chatbot interface.
+•	A template-based admin panel.
+•	A typical AI-generated landing page.
+•	A collection of repetitive cards with decorative gradients.
+The product must prioritize scientific accuracy, engineering workflows, information hierarchy, usability, reliability and long-term maintainability.
+GLOBAL DESIGN SYSTEM — STRICTLY FOLLOW
+Colour palette
+Use these exact approved brand colours:
+•	Primary: #244855
+•	Accent: #E64833
+•	Secondary: #874F41
+•	Supporting: #90AEAD
+•	Background: #FBE9D0
+Application:
+•	Primary colour: navigation, major structural elements, primary controls and selected navigation states.
+•	Accent colour: primary actions, important highlights and selected attention states.
+•	Secondary colour: secondary emphasis and supporting sections.
+•	Supporting colour: supporting information and calm data surfaces.
+•	Background colour: warm light background and carefully selected content surfaces.
+Use readable neutral text and surfaces alongside the approved palette. Do not force every colour into every component. Maintain sufficient contrast. Do not use the accent colour as a universal status colour.
+Typography
+Use the Scientific Editorial Typography system.
+Primary font: Inter
+Secondary font: IBM Plex Mono
+Inter:
+•	Page headings
+•	Section headings
+•	Navigation
+•	Buttons
+•	Body text
+•	Form labels
+•	Tables
+•	Notifications
+•	Descriptions
+IBM Plex Mono:
+•	Material identifiers
+•	Chemical compositions
+•	Scientific measurements
+•	Numerical engineering values
+•	Dataset identifiers
+•	Process parameters
+•	Technical metadata
+•	Code and technical references
+Approved type scale:
+•	H1: 32px, weight 600
+•	H2: 24px, weight 600
+•	H3: 18px, weight 600
+•	H4: 16px, weight 600
+•	Body: 14px, weight 400
+•	Secondary text: 13px, weight 400
+•	Navigation: 13px, weight 500
+•	Button text: 13px, weight 600
+•	Technical values: 13px, weight 500
+•	Small labels: 11px, weight 500
+•	Captions: 11px, weight 400
+Use weights 400, 500 and 600 normally. Reserve 700 for rare emphasis.
+Use tabular numerals for scientific measurements. Use approximately 1.25 line-height for headings and 1.5–1.65 for body text. Use sentence case rather than unnecessary uppercase text.
+PRODUCT DESIGN PRINCIPLES
+1.	Design around actual materials engineering workflows.
+2.	Prioritize usability over decoration.
+3.	Every screen must have a clear purpose.
+4.	Minimize unnecessary user actions.
+5.	Maintain predictable navigation and component behavior.
+6.	Use reusable components and consistent design tokens.
+7.	Organize information by scientific and operational importance.
+8.	Maintain balanced information density.
+9.	Make complex engineering operations understandable.
+10.	Build for real users, not screenshots.
+STRICTLY PROHIBITED DESIGN PATTERNS
+•	Excessive purple-blue gradients.
+•	Glowing orbs and random floating objects.
+•	Unnecessary glassmorphism.
+•	Excessively rounded cards.
+•	Repetitive four-card dashboard layouts.
+•	Unnecessary animations and scroll-triggered effects.
+•	Oversized marketing-style headings inside engineering dashboards.
+•	Generic AI-generated marketing descriptions.
+•	Decorative illustrations without a functional purpose.
+•	Fake measurements, statistics or scientific results.
+•	Excessive whitespace that reduces useful information density.
+•	Repetitive sections that do not improve the workflow.
+Professionalism must come from precise layout, information hierarchy, typography, data presentation, consistency and reliable interactions.
+SCIENTIFIC DATA INTEGRITY
+Every scientific value must originate from a real backend response or an explicitly identified demonstration fixture.
+Never fabricate:
+•	Material properties.
+•	Chemical compositions.
+•	Prediction outputs.
+•	Experimental measurements.
+•	Uncertainty values.
+•	Microstructure measurements.
+•	Dataset records.
+•	Evidence references.
+•	Model performance statistics.
+•	Investigation results.
+Preserve the distinction between:
+•	SOURCE_VALUE
+•	DERIVED_VALUE
+•	AI_INTERPRETATION
+•	UNAVAILABLE
+Use backend-defined status values and classifications. Where relevant, clearly distinguish experimental measurements, computational predictions, reconstructed information and AI interpretations.
+Display missing values explicitly as N/A or the backend's actual unavailable representation. Never silently replace missing scientific values with zero.
+Do not imply that a planned experiment has been completed. Do not represent a recommendation as an experimentally validated result.
+FRONTEND ENGINEERING STANDARDS
+Use semantic HTML, TypeScript and reusable components.
+Separate:
+•	UI components.
+•	API communication.
+•	Data transformation.
+•	Application state.
+•	Form validation.
+•	Scientific visualization.
+•	Error handling.
+Every visible control must work. Every navigation item must navigate correctly. Every form must validate. Every filter must affect its results. Every export action must actually export the relevant data.
+Implement:
+•	Loading states.
+•	Skeleton states where appropriate.
+•	Empty states.
+•	Error states.
+•	Partial-data states.
+•	Unavailable-data states.
+•	Disabled states.
+•	Success feedback.
+•	Retry and recovery actions where appropriate.
+Support desktop, tablet and mobile layouts. Do not simply shrink desktop layouts. Prevent horizontal overflow and adapt scientific tables and visualizations appropriately.
+Support keyboard navigation, visible focus indicators, accessible form labels, meaningful alternative text, appropriate ARIA attributes and reduced-motion preferences.
+BACKEND SOURCE OF TRUTH
+MAT-X has an existing FastAPI backend.
+Base API prefix: /api/v1
+The actual backend OpenAPI specification is available at:
+/openapi.json
+The backend implementation is authoritative.
+Before implementing API integration:
+1.	Inspect the actual OpenAPI document.
+2.	Identify every implemented endpoint.
+3.	Inspect request schemas.
+4.	Inspect response schemas.
+5.	Identify required and optional parameters.
+6.	Identify enums and status values.
+7.	Identify error responses.
+8.	Map each frontend feature to a real backend endpoint.
+Do not invent endpoints or response fields. Do not assume a feature exists simply because it would look useful.
+Do not create a fake backend or substitute hardcoded values for API results.
+FINAL DESIGN OBJECTIVE
+Create a recognizable, consistent, professional scientific engineering platform.
+The interface must communicate precision, reliability, scientific discipline and technical maturity.
+Do not sacrifice functionality for appearance. Every visual and interaction decision must serve the actual MAT-X engineering workflow.
+________________________________________
+PROMPT 1 — PRODUCT ARCHITECTURE, DESIGN SYSTEM AND APPLICATION SHELL
+Using the complete MAT-X master specification above, establish the foundational frontend design and application structure.
+Do not design this as a marketing website. Design it as a real scientific engineering application used by materials engineers and researchers.
+1. Application shell
+Create a consistent application shell containing:
+•	A professional MAT-X brand identity.
+•	A persistent primary navigation system.
+•	A clearly organized main content area.
+•	A compact top utility bar.
+•	A consistent page-title area.
+•	Breadcrumb navigation where appropriate.
+•	A predictable content width and spacing system.
+The navigation should be functional and organized around actual product areas.
+Suggested navigation groups:
+WORKSPACE
+•	Overview
+•	Materials
+ENGINEERING
+•	Predictions
+•	Material State
+•	Microstructure
+•	Process History
+•	Fatigue and Damage
+RESEARCH
+•	Investigations
+•	Evidence
+•	Datasets
+OUTPUTS
+•	Engineering Reports
+SYSTEM
+•	Settings
+These are proposed navigation labels, not permission to invent backend features. Confirm the available screens against the actual backend functionality and project scope.
+2. Design tokens
+Establish reusable tokens for:
+•	Approved brand colours.
+•	Neutral surfaces.
+•	Typography.
+•	Spacing.
+•	Borders.
+•	Border radius.
+•	Shadows.
+•	Form controls.
+•	Buttons.
+•	Tables.
+•	Status indicators.
+•	Notifications.
+•	Dialogs.
+•	Tooltips.
+•	Loading states.
+Use consistent and restrained borders. Avoid unnecessary shadows.
+3. Reusable component library
+Establish reusable components for:
+•	Primary and secondary buttons.
+•	Icon buttons.
+•	Text inputs.
+•	Numeric inputs.
+•	Select controls.
+•	Search fields.
+•	Tabs.
+•	Breadcrumbs.
+•	Data tables.
+•	Filter bars.
+•	Status indicators.
+•	Metric displays.
+•	Scientific data panels.
+•	Chart containers.
+•	Empty states.
+•	Error messages.
+•	Loading skeletons.
+•	Confirmation dialogs.
+•	Notifications.
+•	Technical metadata sections.
+Each component must have defined interaction, focus, hover, disabled and loading states where relevant.
+4. Design consistency
+Create a unified visual language across the application.
+Do not use a different layout style on each page.
+Do not create repetitive card-based layouts. Use tables, structured panels, split views, technical data sections, compact toolbars and appropriate visualization areas.
+5. Deliverable
+Establish the foundational MAT-X application shell and design system.
+The result should be suitable for extending into a complete engineering application without redesigning the entire structure later.
+Do not invent scientific records or display fake dashboard statistics.
+________________________________________
+PROMPT 2 — WORKSPACE, MATERIAL DISCOVERY AND MATERIAL MANAGEMENT
+Extend the existing MAT-X application shell. Preserve the approved design system and navigation.
+Design the primary workspace and material-related screens around actual engineering workflows.
+1. Workspace overview
+Create a functional engineering workspace rather than a generic analytics dashboard.
+The overview should help users understand:
+•	Available engineering capabilities.
+•	Material records and accessible material information.
+•	Recent user activity, only where real data is available.
+•	Available models and their actual status.
+•	Evidence and investigation activity, only where returned by the backend.
+Do not invent counts, performance percentages or recent activity.
+Use meaningful sections and compact information panels rather than four identical metric cards.
+If the backend does not provide a metric, do not display a fabricated number.
+2. Materials workspace
+Create a materials workspace for locating, inspecting and managing available material information.
+Include appropriate interface elements for:
+•	Material search.
+•	Material identification.
+•	Material family.
+•	Chemical composition.
+•	Material records.
+•	Source information.
+•	Available property information.
+•	Process history references.
+•	Evidence references.
+Use structured tables and detail panels where appropriate.
+Do not invent material records or claim that the backend supports CRUD operations unless the actual API confirms them.
+3. Material details
+Create a structured material detail screen.
+Organize information into meaningful sections:
+•	Material identity.
+•	Material family.
+•	Chemical composition.
+•	Mechanical properties.
+•	Processing information.
+•	Microstructure information.
+•	Evidence and provenance.
+•	Investigation context.
+Only display fields actually returned by the backend.
+Use IBM Plex Mono for chemical compositions, material identifiers and technical measurements.
+Show unavailable information explicitly.
+4. Material identity assessment
+Design an interface for material identity candidate assessment.
+The user should be able to provide the supported inputs and inspect returned candidates.
+Display:
+•	Candidate identity.
+•	Material family.
+•	Supporting evidence.
+•	Available composition information.
+•	Assessment status.
+•	Limitations and uncertainty where provided.
+Do not automatically declare a material identity when the backend returns ambiguous or incomplete information.
+5. Search and interaction
+Implement meaningful search and filtering.
+Search must use the actual supported API or available local data.
+Include:
+•	Search input.
+•	Clear filters.
+•	Selected filter states.
+•	Loading state.
+•	No-results state.
+•	Error state.
+•	Pagination where appropriate.
+6. Deliverable
+Produce a coherent materials workspace that feels like professional scientific software.
+Do not add fake records to make the screen look populated.
+________________________________________
+PROMPT 3 — ENGINEERING ANALYSIS, PREDICTION AND MATERIAL STATE
+Extend the MAT-X application using the existing design system.
+This stage focuses on engineering analysis and model-supported functionality.
+All scientific results must come from actual backend responses.
+1. Prediction workspace
+Create a professional prediction interface for the prediction capabilities actually implemented by MAT-X.
+The known production model registry includes:
+•	tensile_strength
+•	yield_strength
+•	inclusion_classifier
+The promoted tensile and yield models use a 13-feature input structure:
+•	C
+•	Mn
+•	Cr
+•	Mo
+•	Ni
+•	Si
+•	V
+•	Cu
+•	Al
+•	austenitize_T
+•	temper_T
+•	quench_medium
+•	steel_family
+Use actual backend validation rules and accepted input schemas.
+Do not independently calculate or fabricate prediction results in the frontend.
+2. Tensile and yield prediction interface
+Design an engineering input workspace with:
+•	Chemical composition inputs.
+•	Heat-treatment parameters.
+•	Quench medium selection.
+•	Steel family selection.
+•	Input validation.
+•	Clear units and input guidance.
+•	Prediction submission.
+•	Loading feedback.
+•	Returned prediction results.
+•	Model identification.
+•	Applicability information only where the actual endpoint provides it.
+•	Error and unavailable states.
+Present results with appropriate numerical precision.
+Do not assume the backend provides prediction intervals.
+Do not attach research-only applicability artifacts to live prediction responses unless the backend explicitly returns them.
+3. Inclusion classification
+Create an interface for inclusion classification.
+Support the actual backend input contract.
+The known response structure includes:
+•	predicted_class
+•	classification
+•	probabilities
+•	model
+Display classification and probability information using appropriate visual representations.
+Do not create probabilities or labels yourself.
+Make the distinction between classification output and experimental confirmation clear.
+4. Material state reconstruction
+Create a dedicated material-state reconstruction workflow.
+The known endpoint is:
+POST /api/v1/material/state/reconstruct
+Design a structured input and results experience.
+The known response structure includes:
+•	status
+•	material_identity_assessment
+•	evidence_summary
+•	evidence.process_history
+•	evidence.damage_condition
+•	active_investigation
+Display the returned sections clearly.
+The interface must distinguish:
+•	Matched process information.
+•	No matching process information.
+•	Unavailable datasets.
+•	Incomplete evidence.
+•	Ambiguous material identity.
+Do not treat missing process information as proof that a process never occurred.
+5. Damage assessment
+Create a damage assessment interface based on the actual endpoint and schema.
+Known endpoint:
+POST /api/v1/damage/assess
+Inspect the actual request and response schemas before designing the final controls.
+Show:
+•	Supported input fields.
+•	Engineering parameters.
+•	Returned assessment.
+•	Evidence and limitations.
+•	Relevant status information.
+Do not invent damage severity calculations.
+6. Fatigue response
+Create a fatigue engineering interface based on:
+GET /api/v1/fatigue/response
+Inspect the actual returned data structure before designing charts.
+Use appropriate scientific axes, units, legends and numerical precision.
+Do not draw fabricated S-N curves or fatigue measurements.
+7. Scientific result presentation
+For all analysis screens:
+•	Show the source of values.
+•	Distinguish measured and derived values.
+•	Distinguish model predictions from experimental results.
+•	Display unavailable values.
+•	Show limitations.
+•	Preserve units.
+•	Avoid excessive decimal places.
+•	Use meaningful chart axes.
+•	Never imply greater scientific certainty than the backend supports.
+8. Deliverable
+Create an integrated engineering analysis experience that makes actual backend capabilities easy to use and understand.
+________________________________________
+PROMPT 4 — MICROSTRUCTURE, EBSD, PROCESS HISTORY, EVIDENCE AND INVESTIGATION
+Continue the same MAT-X design system.
+This stage is focused on research and characterization workflows.
+1. Microstructure workspace
+Create a dedicated microstructure analysis section.
+The backend includes microstructure-related functionality for:
+•	Microstructure maps.
+•	Map features.
+•	Unified map information.
+•	Microstructure provenance.
+•	EBSD-derived characterization.
+Known route examples include:
+GET /api/v1/microstructure/maps
+GET /api/v1/microstructure/provenance
+GET /api/v1/microstructure/maps/{map_id}/features
+GET /api/v1/microstructure/maps/{map_id}/unified
+Use the actual OpenAPI specification to confirm the current contracts.
+Design:
+•	Map browsing.
+•	Map details.
+•	Feature inspection.
+•	Metadata.
+•	Provenance.
+•	Measurement presentation.
+•	Empty and unavailable states.
+Use scientific visualization appropriate to the actual returned data.
+Do not generate decorative microstructure images and present them as experimental data.
+Do not treat multiple map-level measurements as independent specimen-level observations.
+2. Process history
+Create a process history workspace.
+Known routes include:
+GET /api/v1/process/history
+GET /api/v1/process/history/analysis
+GET /api/v1/process/history/heat/{heat_id}
+GET /api/v1/process/history/grade/{grade_id}
+Inspect the actual response contracts.
+Present available process information in structured engineering tables and chronological views where the data supports them.
+Make it clear when no match is found or a dataset is unavailable.
+Do not invent manufacturing steps or processing history.
+3. Evidence registry
+Create a professional evidence management workspace.
+Known routes include:
+GET /api/v1/evidence
+POST /api/v1/evidence
+GET /api/v1/evidence/{evidence_id}
+POST /api/v1/evidence/upload
+GET /api/v1/evidence/{evidence_id}/file
+Confirm the exact current routes and schemas through OpenAPI.
+The known evidence model includes information such as:
+•	material_id
+•	investigation_id
+•	evidence_category
+•	measured_quantity
+•	value
+•	unit
+•	uncertainty
+•	method
+•	standard
+•	source metadata
+•	specimen information
+•	observed timestamp
+•	provenance classification
+•	validation information
+•	file metadata
+Known source categories include:
+•	USER_SUPPLIED
+•	LABORATORY
+•	DATASET
+•	COMPUTATIONAL
+The evidence registry uses immutable append-only records.
+Design:
+•	Evidence listing.
+•	Evidence filters.
+•	Evidence detail.
+•	Evidence registration.
+•	File upload.
+•	File metadata.
+•	Provenance presentation.
+•	Validation feedback.
+Do not suggest that an existing evidence record can be edited or deleted if the backend does not support it.
+Respect actual file size and file type restrictions returned by the backend.
+4. Active investigation
+Create an investigation workspace.
+Known route:
+POST /api/v1/investigation/recommend
+The backend supports recommendations across evidence categories and can persist recommendations as OPEN investigations and PLANNED experiments.
+Important scientific limitation:
+The recommendation ranking is heuristic, not experimentally validated.
+The methodology is not Shannon information gain.
+The frontend must clearly communicate the actual methodology and limitations returned by the backend.
+Do not represent planned experiments as completed experiments.
+Design:
+•	Investigation goal.
+•	Evidence summary.
+•	Recommendation list.
+•	Recommendation methodology.
+•	Limitations.
+•	Investigation status.
+•	Planned experiment information where available.
+5. Research integrity
+The interface must preserve the distinction between:
+•	Existing evidence.
+•	Missing evidence.
+•	Planned experiments.
+•	Completed experiments.
+•	Measured values.
+•	Derived values.
+•	AI interpretations.
+Do not convert missing evidence into fabricated findings.
+6. Deliverable
+Create a coherent research and characterization environment with technical tables, structured detail views and meaningful scientific visualizations.
+________________________________________
+PROMPT 5 — ENGINEERING REPORTS, DATASETS, SETTINGS AND FINAL PRODUCT INTEGRATION
+Complete the MAT-X frontend using the same design system.
+1. Engineering reports
+Known endpoint:
+POST /api/v1/engineering/report
+Inspect the actual request and response schema.
+Create a professional engineering report workflow.
+Include:
+•	Report input selection.
+•	Material and analysis context.
+•	Evidence references.
+•	Generated report content.
+•	Technical limitations.
+•	Source and provenance information.
+•	Report preview.
+•	Export functionality only when actually implemented.
+Do not fabricate a report or display a successful export message when no file has been generated.
+2. Dataset explorer
+Create a dataset workspace around the actual backend dataset capabilities.
+Known dataset sources discussed in the project include:
+•	JARVIS
+•	AFLOW
+•	SteelBench
+•	Zenodo
+•	Local datasets
+Inspect the current backend API to determine which sources and operations are actually available.
+Provide appropriate:
+•	Dataset identification.
+•	Source information.
+•	Search and filters.
+•	Dataset metadata.
+•	Record information.
+•	Availability states.
+•	Loading and error states.
+Do not display fake dataset sizes or record counts.
+3. Model information
+Use the actual backend model information endpoint:
+GET /api/v1/models
+Display available models and the metadata actually returned.
+Do not invent model accuracy, benchmark scores, model versions or training dates.
+Clearly distinguish production models from research candidates if that distinction is returned by the backend.
+4. System health
+Use:
+GET /api/v1/health
+Display the actual backend health information.
+The frontend must not display a successful connection status simply because the page loaded.
+Include connection failure and retry states.
+5. Settings and configuration
+Create a restrained settings interface for frontend preferences and configuration that genuinely exist.
+Do not invent user authentication, account management, role permissions or profile functionality if they are not implemented.
+6. Complete integration
+Before considering the frontend complete:
+•	Inspect the complete OpenAPI specification.
+•	Map each implemented screen to actual API operations.
+•	Use correct HTTP methods.
+•	Use exact endpoint paths.
+•	Use exact request field names.
+•	Respect required and optional fields.
+•	Respect enums and validation constraints.
+•	Parse actual responses.
+•	Handle API errors.
+•	Preserve backend status values.
+•	Avoid unnecessary repeated API requests.
+•	Keep configuration organized.
+•	Use environment-based API base URL configuration.
+•	Do not expose secrets in frontend code.
+Suggested local development base URL:
+http://127.0.0.1:8000
+Suggested environment variable:
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000
+Do not hardcode the production URL.
+7. Responsive and accessibility audit
+Test:
+•	Desktop.
+•	Tablet.
+•	Mobile.
+•	Navigation.
+•	Tables.
+•	Charts.
+•	Forms.
+•	Dialogs.
+•	Keyboard navigation.
+•	Focus indicators.
+•	Contrast.
+•	Reduced motion.
+•	Loading states.
+•	Error states.
+•	Empty datasets.
+•	Partial responses.
+8. Functional audit
+Every visible control must have a real purpose.
+Check:
+•	Navigation.
+•	Search.
+•	Filters.
+•	Forms.
+•	Validation.
+•	Buttons.
+•	Tabs.
+•	Dialogs.
+•	File uploads.
+•	File downloads.
+•	Report exports.
+•	Chart interactions.
+•	Pagination.
+•	Retry actions.
+Remove any nonfunctional decorative controls.
+9. Final quality requirements
+The final MAT-X frontend must feel like a mature engineering application.
+It must be:
+•	Scientifically responsible.
+•	Technically accurate.
+•	Visually consistent.
+•	Accessible.
+•	Responsive.
+•	Maintainable.
+•	Performance-conscious.
+•	Connected to the real backend.
+Do not add features merely to make the application look larger.
+Do not fabricate results to make empty screens look populated.
+Do not sacrifice scientific integrity for visual appeal.
+The final result must prioritize engineering reliability over visual effects.
+
