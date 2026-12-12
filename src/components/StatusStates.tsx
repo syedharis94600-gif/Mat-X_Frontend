@@ -400,9 +400,11 @@ export function LimitationsBox({
 
 export function RawResponseDetails({
   summary = 'Raw backend response',
+  meta,
   data,
 }: {
   summary?: string;
+  meta?: ReactNode;
   data: unknown;
 }) {
   return (
@@ -417,6 +419,14 @@ export function RawResponseDetails({
       >
         {summary}
       </summary>
+      {meta ? (
+        <div
+          className="mono text-caption"
+          style={{ marginTop: '8px', color: 'var(--ink-secondary)' }}
+        >
+          {meta}
+        </div>
+      ) : null}
       <pre
         className="mono"
         style={{

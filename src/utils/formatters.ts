@@ -280,7 +280,11 @@ export function formatProvenanceReadable(val: unknown): {
   if (parsed && typeof parsed === 'object') {
     const entries = Object.entries(parsed).map(([k, v]): [string, string] => [
       k,
-      v === null || v === undefined ? 'N/A' : String(v),
+      v === null || v === undefined
+        ? 'N/A'
+        : typeof v === 'object'
+          ? safeDisplayValue(v)
+          : String(v),
     ]);
     const text = entries.map(([k, v]) => `${k}: ${v}`).join(' · ');
     return { text: text || 'None', entries };

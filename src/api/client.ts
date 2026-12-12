@@ -296,15 +296,28 @@ function isApiError(err: unknown): err is ApiError {
   );
 }
 
-export async function apiRequest<T>(
+export interface ApiResponseWithMeta<T> {
+  data: T;
+  status: number;
+  statusText: string;
+  url: string;
+}
+
+export async function apiRequestWithMeta<T>(
   method: HttpMethod,
   path: string,
   config: ApiClientConfig,
   options?: ApiRequestOptions
-): Promise<T> {
+): Promise<ApiResponseWithMeta<T>> {
   const opts = options || {};
   if (config.demoMode) {
-    return handleDemoRequest<T>(method, path, { body: opts.body });
+    const data = await handleDemoRequest<T>(method, path, { body: opts.body });
+    return {
+      data,
+      status: 200,
+      statusText: 'OK (demo fixture)',
+      url: path,
+    };
   }
 
   const normalizedBase = String(config.baseUrl || '').trim().replace(/\/+$/, '');
@@ -354,7 +367,13 @@ export async function apiRequest<T>(
         };
         throw apiErr;
       }
-      return (await res.blob()) as unknown as T;
+      const blob = (await res.blob()) as unknown as T;
+      return {
+        data: blob,
+        status: res.status,
+        statusText: res.statusText || '',
+        url,
+      };
     }
 
     const text = await res.text();
@@ -379,7 +398,12 @@ export async function apiRequest<T>(
       throw apiErr;
     }
 
-    return data as T;
+    return {
+      data: data as T,
+      status: res.status,
+      statusText: res.statusText || '',
+      url,
+    };
   } catch (err: unknown) {
     window.clearTimeout(timer);
     if (isApiError(err)) throw err;
@@ -400,4 +424,14 @@ export async function apiRequest<T>(
     };
     throw apiErr;
   }
+}
+
+export async function apiRequest<T>(
+  method: HttpMethod,
+  path: string,
+  config: ApiClientConfig,
+  options?: ApiRequestOptions
+): Promise<T> {
+  const result = await apiRequestWithMeta<T>(method, path, config, options);
+  return result.data;
 }
